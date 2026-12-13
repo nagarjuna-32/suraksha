@@ -2,6 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --cinema-void: #02070D;
+  --cinema-abyss: #06182B;
+  --cinema-teal: #0B3347;
+  --cinema-glacier: #6FE3FF;
+  --cinema-pearl: #F6FBFF;
+  --cinema-champagne: #D8C08A;
+  --cinema-smoke: #9FB3C2;
+}
+
+.cinematic-grain {
+  position: fixed;
+  z-index: 9998;
+  inset: -20%;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image:
+    repeating-radial-gradient(circle at 17% 32%, transparent 0, rgba(255,255,255,.16) 1px, transparent 2px, transparent 4px),
+    repeating-radial-gradient(circle at 71% 68%, transparent 0, rgba(255,255,255,.10) 1px, transparent 2px, transparent 5px);
+  background-size: 7px 7px, 11px 11px;
+  animation: cinematic-grain-shift 180ms steps(2) infinite;
+}
+
+@keyframes cinematic-grain-shift {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-2%, 1%, 0); }
+  50% { transform: translate3d(1%, -2%, 0); }
+  75% { transform: translate3d(2%, 2%, 0); }
+  100% { transform: translate3d(-1%, -1%, 0); }
+}
+
+.cinematic-cursor-active,
+.cinematic-cursor-active * {
+  cursor: none !important;
+}
+
+.cinematic-cursor-dot,
+.cinematic-cursor-ring {
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+  mix-blend-mode: difference;
+}
+
+.cinematic-cursor-dot {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--cinema-champagne);
+}
+
+.cinematic-cursor-ring {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  place-items: center;
+  border: 1px solid rgba(216, 192, 138, 0.82);
+  border-radius: 50%;
+  color: var(--cinema-pearl);
+  font-family: "Sora", sans-serif;
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  transition: width 260ms ease, height 260ms ease, margin 260ms ease, background 260ms ease;
+}
+
+.cinematic-cursor-ring--label {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgba(2, 7, 13, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+@media (pointer: coarse) {
+  .cinematic-grain { opacity: 0.035; }
+}
+
 @layer base {
   body {
     @apply antialiased text-slate-800 bg-[#030712] selection:bg-cyan-500 selection:text-white;

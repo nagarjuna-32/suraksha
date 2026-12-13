@@ -3,14 +3,24 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
+import { CinematicNavbar } from '../components/motion/CinematicNavbar.jsx';
+import { CinematicFooter } from '../components/motion/CinematicFooter.jsx';
+import { ScrollProgress } from '../components/motion/ScrollProgress.jsx';
+import { Cursor } from '../components/motion/Cursor.jsx';
+import { GrainOverlay } from '../components/motion/GrainOverlay.jsx';
+import { useLenis } from '../hooks/useLenis.js';
 
 export const PublicLayout = () => {
   const location = useLocation();
+  useLenis();
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="public-site">
-        <Navbar />
+        <GrainOverlay />
+        <Cursor />
+        <ScrollProgress />
+        <CinematicNavbar />
         <main className="public-site__main">
           <motion.div
             key={location.pathname}
@@ -21,7 +31,7 @@ export const PublicLayout = () => {
             <Outlet />
           </motion.div>
         </main>
-        <Footer />
+        <CinematicFooter />
       </div>
     </MotionConfig>
   );

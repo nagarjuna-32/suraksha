@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="dropGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 10 C50 10 20 50 20 70 A30 30 0 0 0 80 70 C80 50 50 10 50 10 Z" fill="url(#dropGrad)" />
+  <ellipse cx="42" cy="62" rx="10" ry="16" transform="rotate(-30 42 62)" fill="white" opacity="0.35"/>
+  <circle cx="64" cy="74" r="4" fill="white" opacity="0.4"/>
+</svg>
